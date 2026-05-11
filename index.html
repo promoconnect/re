@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Presentation</title>
+
+<!-- 🔥 GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    background: #0f172a;
+    color: white;
+  }
+
+  section {
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px;
+  }
+
+  section.active {
+    display: flex;
+  }
+
+  .card {
+    background: #1e293b;
+    padding: 55px;
+    border-radius: 22px;
+    width: 85%;
+    max-width: 750px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+  }
+
+  /* 🔥 FIRST PAGE HERO */
+  .hero-title {
+    font-size: 3.2rem;
+    font-weight: 700;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    font-weight: 300;
+    color: #cbd5e1;
+    margin-bottom: 30px;
+  }
+
+  .logo {
+    width: 140px;
+    height: 140px;
+    background: white;
+    border-radius: 25px;
+    margin: 0 auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    font-weight: 600;
+  }
+
+  /* 🔥 HEADINGS */
+  h2 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #22c55e;
+  }
+
+  h3 {
+    font-size: 1.3rem;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #e2e8f0;
+  }
+
+  p {
+    font-size: 1.05rem;
+    font-weight: 300;
+    color: #e5e7eb;
+    line-height: 1.7;
+  }
+
+  ul {
+    list-style: none;
+    margin-top: 10px;
+  }
+
+  li {
+    font-size: 1.05rem;
+    font-weight: 300;
+    margin: 5px 0;
+    color: #e5e7eb;
+  }
+
+  button {
+    margin-top: 25px;
+    margin-right: 10px;
+    padding: 12px 26px;
+    border: none;
+    border-radius: 10px;
+    background: #38bdf8;
+    color: black;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #0ea5e9;
+    transform: scale(1.03);
+  }
+
+  .main-btn {
+    background: #22c55e;
+  }
+
+  .main-btn:hover {
+    background: #16a34a;
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="active" id="page1">
+  <div class="card">
+
+    <div class="logo">LOGO</div>
+
+    <div class="hero-title">Promo<span>Connect</span></div>
+    <div class="hero-sub">Discover promos, grow your business, and connect customers with exclusive deals in real time.</div>
+
+    <button onclick="nextPage(2)">Proceed to Group Info</button>
+
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="page2">
+  <div class="card">
+
+    <h2>Group Information</h2>
+
+    <p><strong>Group Name:</strong> Your Group Name</p>
+
+    <h3>Members</h3>
+    <ul>
+      <li>Member 1</li>
+      <li>Member 2</li>
+      <li>Member 3</li>
+      <li>Member 4</li>
+    </ul>
+
+    <button onclick="nextPage(1)">Back</button>
+    <button onclick="nextPage(3)">Proceed to Description</button>
+
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section id="page3">
+  <div class="card">
+
+    <h2>About the App</h2>
+
+    <p><strong>What it does:</strong> Brief explanation of your app.</p>
+    <p><strong>Target users:</strong> Who will use your app.</p>
+    <p><strong>Business problem solved:</strong> What issue it fixes.</p>
+    <p><strong>Why useful:</strong> Why people should use it.</p>
+
+    <button onclick="nextPage(2)">Back</button>
+
+    <button class="main-btn" onclick="goToMain()">
+      Go to Main Website
+    </button>
+
+  </div>
+</section>
+
+<script>
+  function nextPage(page) {
+    document.querySelectorAll("section").forEach(sec => {
+      sec.classList.remove("active");
+    });
+
+    document.getElementById("page" + page).classList.add("active");
+  }
+
+  function goToMain() {
+    window.location.href = "signup.html"; // palitan mo kung kailangan
+  }
+</script>
+
+</body>
+</html>
